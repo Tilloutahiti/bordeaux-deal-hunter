@@ -3,11 +3,11 @@ name: Bordeaux deal scan
 on:
   schedule:
     # Lundi, mercredi et vendredi (heure UTC : 6h47 à Bordeaux en hiver). E-mail seulement si un vrai deal.
-    - cron: "47 5 * * 1,3,5"
+    - cron: "47 5 * * 1,3,5,6"
     # Créneaux de secours : GitHub retarde ou saute parfois les exécutions programmées.
     # Ils ne font rien si le scan du jour a déjà tourné (aucun e-mail en double).
-    - cron: "23 9 * * 1,3,5"
-    - cron: "41 13 * * 1,3,5"
+    - cron: "23 9 * * 1,3,5,6"
+    - cron: "41 13 * * 1,3,5,6"
     # Alerte Flying Blue quotidienne (e-mail seulement si un deal Air France / KLM sort du lot), + secours
     - cron: "17 15 * * *"
     - cron: "37 18 * * *"
@@ -109,10 +109,10 @@ jobs:
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
           if [ "$AUTO" = "true" ]; then
-            # 5h UTC lundi, mercredi, vendredi : l'e-mail · 15h tous les jours : l'alerte Air France / KLM
+            # 5h UTC lundi, mercredi, vendredi, samedi : l'e-mail · 15h tous les jours : l'alerte Air France / KLM
             H=$(date -u +%-H); D=$(date -u +%u)
             if [ "$H" = "15" ]; then python -m dealhunter --fb-alert --once-a-day
-            elif [ "$H" = "5" ] && [ "$D" != "2" ] && [ "$D" != "4" ] && [ "$D" -le 5 ]; then python -m dealhunter --mode deep --once-a-day
+            elif [ "$H" = "5" ] && { [ "$D" = "1" ] || [ "$D" = "3" ] || [ "$D" = "5" ] || [ "$D" = "6" ]; }; then python -m dealhunter --mode deep --once-a-day
             else echo "Rien de prévu à cette heure."; fi
           elif [ "$SCHED" = "17 15 * * *" ] || [ "$SCHED" = "37 18 * * *" ]; then
             python -m dealhunter --fb-alert --once-a-day
