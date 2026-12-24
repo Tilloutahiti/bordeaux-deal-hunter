@@ -66,11 +66,14 @@ def ryanair(o: str, d: str, d1: dt.date, d2: dt.date | None, adults: int = 1) ->
 
 
 def afkl(o: str, d: str, d1: dt.date, d2: dt.date | None, adults: int = 1, cabin: str = "economy",
-         site: str = "https://wwws.airfrance.fr") -> str:
+         site: str = "https://wwws.airfrance.fr", miles: bool = False) -> str:
+    """Air France / KLM search with airports, dates, cabin and passengers filled in;
+    miles=True opens the "Réserver avec des Miles" search (log in to the Flying Blue account first)."""
     conn = f"{o}:A-{d1:%Y%m%d}>{d}:A" + (f"-{d2:%Y%m%d}>{o}:A" if d2 else "")
     pax = f"{adults}:0:0:0:0:0:0:0"
     cab = {"economy": "ECONOMY", "premium": "PREMIUM", "business": "BUSINESS", "first": "FIRST"}.get(cabin, "ECONOMY")
-    return f"{site}/search/offers?pax={pax}&cabinClass={cab}&activeConnection=0&connections={quote(conn, safe=':')}"
+    return (f"{site}/search/offers?pax={pax}&cabinClass={cab}&activeConnection=0&connections={quote(conn, safe=':')}"
+            + ("&bookingFlow=REWARD" if miles else ""))
 
 
 def booking_hotels(city: str, checkin: dt.date, checkout: dt.date, adults: int = 2, hotel: str = "") -> str:

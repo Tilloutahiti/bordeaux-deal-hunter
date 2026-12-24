@@ -91,7 +91,8 @@ def _title(d: Deal, home: str) -> str:
     cabin = (f'<div style="font-family:{SANS};font-size:12px;letter-spacing:.12em;text-transform:uppercase;'
              f'color:{MUTED};margin-top:4px">{_esc(rest)}</div>' if rest else "")
     return (f'<div style="font-family:{FONT};font-size:26px;line-height:1.2;color:{INK};margin-top:14px">'
-            f'{_esc(origin)} <span style="color:{GOLD}">–</span> <span style="color:{DEST}">{_esc(dest)}</span></div>{cabin}')
+            f'{_esc(origin)} <span style="color:{GOLD}">{(sep or " ⇄ ").strip()}</span> '
+            f'<span style="color:{DEST}">{_esc(dest)}</span></div>{cabin}')
 
 
 def _airline_row(d: Deal) -> str:

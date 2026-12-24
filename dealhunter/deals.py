@@ -198,7 +198,11 @@ def award_deals(cfg: Config, legs: list[Leg], store: Store, today: dt.date) -> l
             tail.append(via)
         if tail:
             lines.append(" · ".join(tail))
-        links = [("Chercher sur airfrance.fr (Réserver avec des Miles)", "https://wwws.airfrance.fr/")]
+        lo_, ld_ = main_leg.origin, main_leg.dest
+        if main_home in hubs:          # search from home: Flying Blue often prices the connection the same
+            home_ap = cfg.expand(cfg.home)[0]
+            lo_, ld_ = (home_ap, ld_) if out else (lo_, home_ap)
+        links = [("Réserver en miles sur airfrance.fr", L.afkl(lo_, ld_, main_leg.date, None, cabin=cabin, miles=True))]
         deals.append(Deal("awards", f"award|{cabin}|{far}|{main['floor']}", main["floor"], main["ratio"],
                           title, lines, links))
         deals[-1].badge_kind = "miles"

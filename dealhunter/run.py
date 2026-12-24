@@ -339,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
     teaser = next((d for sec in ("cash", "awards", "weekend") for d in new.get(sec, [])), None)
     subject = base
     if teaser:
-        dest = teaser.title.split(" · ")[0].split(" ⇄ ")[-1].split(" → ")[-1]
+        dest = teaser.title.split(" · ")[0]          # the whole route, in the order of travel
         price = f"{n_(teaser.price_eur)} €" if teaser.price_eur else ""
         subject += f" : {dest}" + (f" à {price}" if price else "") + \
             (f" (et {total - 1} autre{'s' if total > 2 else ''})" if total > 1 else "")
